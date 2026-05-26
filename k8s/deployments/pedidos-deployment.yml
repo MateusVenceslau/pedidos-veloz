@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pedidos
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: pedidos
+
+  template:
+    metadata:
+      labels:
+        app: pedidos
+
+    spec:
+      containers:
+        - name: pedidos
+          image: mateus/pedidos:v1
+
+          ports:
+            - containerPort: 3001
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3001
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3001
